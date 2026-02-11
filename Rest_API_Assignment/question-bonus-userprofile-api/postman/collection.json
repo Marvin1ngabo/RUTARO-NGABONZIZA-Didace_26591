@@ -1,0 +1,27 @@
+{
+  "info": {
+    "name": "Bonus User Profile API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    { "name": "Get All", "request": { "method": "GET", "url": "{{baseUrl}}/api/users" } },
+    { "name": "Get By Id", "request": { "method": "GET", "url": "{{baseUrl}}/api/users/1" } },
+    { "name": "Search Username", "request": { "method": "GET", "url": "{{baseUrl}}/api/users/search/username?username=john" } },
+    { "name": "Filter Country", "request": { "method": "GET", "url": "{{baseUrl}}/api/users/search/country/USA" } },
+    { "name": "Age Range 25-35", "request": { "method": "GET", "url": "{{baseUrl}}/api/users/search/age-range?min=25&max=35" } },
+    {
+      "name": "Create",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"username\": \"new_user\",\n  \"email\": \"new@example.com\",\n  \"fullName\": \"New User\",\n  \"age\": 30,\n  \"country\": \"USA\",\n  \"bio\": \"Bio here\",\n  \"active\": true\n}" },
+        "url": "{{baseUrl}}/api/users"
+      }
+    },
+    { "name": "Update", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"username\": \"john_doe\",\n  \"email\": \"john_new@example.com\",\n  \"fullName\": \"Johnathan Doe\",\n  \"age\": 29,\n  \"country\": \"USA\",\n  \"bio\": \"Updated bio\",\n  \"active\": true\n}" }, "url": "{{baseUrl}}/api/users/1" } },
+    { "name": "Activate", "request": { "method": "PATCH", "url": "{{baseUrl}}/api/users/2/activate" } },
+    { "name": "Deactivate", "request": { "method": "PATCH", "url": "{{baseUrl}}/api/users/1/deactivate" } },
+    { "name": "Delete", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/users/1" } }
+  ],
+  "variable": [{ "key": "baseUrl", "value": "http://localhost:8080" }]
+}

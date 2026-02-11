@@ -1,0 +1,25 @@
+{
+  "info": {
+    "name": "Question3 Restaurant API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    { "name": "Get All", "request": { "method": "GET", "url": "{{baseUrl}}/api/menu" } },
+    { "name": "Get By Id", "request": { "method": "GET", "url": "{{baseUrl}}/api/menu/1" } },
+    { "name": "By Category", "request": { "method": "GET", "url": "{{baseUrl}}/api/menu/category/Main%20Course" } },
+    { "name": "Available Only", "request": { "method": "GET", "url": "{{baseUrl}}/api/menu/available?available=true" } },
+    { "name": "Search Name", "request": { "method": "GET", "url": "{{baseUrl}}/api/menu/search?name=Pizza" } },
+    {
+      "name": "Create",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"name\": \"Pasta\",\n  \"description\": \"Tomato pasta\",\n  \"price\": 10.0,\n  \"category\": \"Main Course\",\n  \"available\": true\n}" },
+        "url": "{{baseUrl}}/api/menu"
+      }
+    },
+    { "name": "Toggle Availability", "request": { "method": "PUT", "url": "{{baseUrl}}/api/menu/1/availability" } },
+    { "name": "Delete", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/menu/1" } }
+  ],
+  "variable": [{ "key": "baseUrl", "value": "http://localhost:8080" }]
+}

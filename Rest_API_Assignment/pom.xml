@@ -1,0 +1,18 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>com.example</groupId>
+  <artifactId>rest-api-assignment</artifactId>
+  <version>0.0.1-SNAPSHOT</version>
+  <packaging>pom</packaging>
+  <name>rest-api-assignment</name>
+  <modules>
+    <module>question1-library-api</module>
+    <module>question2-student-api</module>
+    <module>question3-restaurant-api</module>
+    <module>question4-ecommerce-api</module>
+    <module>question5-task-api</module>
+    <module>question-bonus-userprofile-api</module>
+  </modules>
+</project>

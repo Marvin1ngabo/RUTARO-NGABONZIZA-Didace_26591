@@ -1,0 +1,33 @@
+{
+  "info": {
+    "name": "Question5 Task API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    { "name": "Get All", "request": { "method": "GET", "url": "{{baseUrl}}/api/tasks" } },
+    { "name": "Get By Id", "request": { "method": "GET", "url": "{{baseUrl}}/api/tasks/1" } },
+    { "name": "By Status Completed", "request": { "method": "GET", "url": "{{baseUrl}}/api/tasks/status?completed=true" } },
+    { "name": "By Priority HIGH", "request": { "method": "GET", "url": "{{baseUrl}}/api/tasks/priority/HIGH" } },
+    {
+      "name": "Create",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"title\": \"Study\",\n  \"description\": \"Prepare for exam\",\n  \"completed\": false,\n  \"priority\": \"HIGH\",\n  \"dueDate\": \"2026-03-01\"\n}" },
+        "url": "{{baseUrl}}/api/tasks"
+      }
+    },
+    {
+      "name": "Update",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"title\": \"Buy groceries\",\n  \"description\": \"Milk, eggs, bread and fruit\",\n  \"completed\": false,\n  \"priority\": \"MEDIUM\",\n  \"dueDate\": \"2026-02-22\"\n}" },
+        "url": "{{baseUrl}}/api/tasks/1"
+      }
+    },
+    { "name": "Mark Complete", "request": { "method": "PATCH", "url": "{{baseUrl}}/api/tasks/1/complete" } },
+    { "name": "Delete", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/tasks/1" } }
+  ],
+  "variable": [{ "key": "baseUrl", "value": "http://localhost:8080" }]
+}

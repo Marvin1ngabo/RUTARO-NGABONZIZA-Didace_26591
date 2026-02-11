@@ -1,0 +1,31 @@
+{
+  "info": {
+    "name": "Question2 Student API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    { "name": "Get All", "request": { "method": "GET", "url": "{{baseUrl}}/api/students" } },
+    { "name": "Get By Id", "request": { "method": "GET", "url": "{{baseUrl}}/api/students/1" } },
+    { "name": "By Major", "request": { "method": "GET", "url": "{{baseUrl}}/api/students/major/Computer%20Science" } },
+    { "name": "By GPA >= 3.5", "request": { "method": "GET", "url": "{{baseUrl}}/api/students/filter?gpa=3.5" } },
+    {
+      "name": "Create",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"firstName\": \"Frank\",\n  \"lastName\": \"Miller\",\n  \"email\": \"frank@example.com\",\n  \"major\": \"Computer Science\",\n  \"gpa\": 3.6\n}" },
+        "url": "{{baseUrl}}/api/students"
+      }
+    },
+    {
+      "name": "Update",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"firstName\": \"Alice\",\n  \"lastName\": \"Smith\",\n  \"email\": \"alice_new@example.com\",\n  \"major\": \"Computer Science\",\n  \"gpa\": 3.95\n}" },
+        "url": "{{baseUrl}}/api/students/1"
+      }
+    }
+  ],
+  "variable": [{ "key": "baseUrl", "value": "http://localhost:8080" }]
+}

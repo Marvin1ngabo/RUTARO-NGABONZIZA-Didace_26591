@@ -1,0 +1,37 @@
+{
+  "info": {
+    "name": "Question4 E-Commerce API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    { "name": "Get All", "request": { "method": "GET", "url": "{{baseUrl}}/api/products" } },
+    { "name": "Paginated", "request": { "method": "GET", "url": "{{baseUrl}}/api/products?page=1&limit=5" } },
+    { "name": "Get By Id", "request": { "method": "GET", "url": "{{baseUrl}}/api/products/1" } },
+    { "name": "By Category", "request": { "method": "GET", "url": "{{baseUrl}}/api/products/category/Electronics" } },
+    { "name": "By Brand", "request": { "method": "GET", "url": "{{baseUrl}}/api/products/brand/TechBrand" } },
+    { "name": "Search", "request": { "method": "GET", "url": "{{baseUrl}}/api/products/search?keyword=laptop" } },
+    { "name": "Price Range", "request": { "method": "GET", "url": "{{baseUrl}}/api/products/price-range?min=30&max=100" } },
+    { "name": "In Stock", "request": { "method": "GET", "url": "{{baseUrl}}/api/products/in-stock" } },
+    {
+      "name": "Create",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"name\": \"Gaming Keyboard\",\n  \"description\": \"RGB keyboard\",\n  \"price\": 79.99,\n  \"category\": \"Electronics\",\n  \"stockQuantity\": 50,\n  \"brand\": \"TechBrand\"\n}" },
+        "url": "{{baseUrl}}/api/products"
+      }
+    },
+    {
+      "name": "Update",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"name\": \"Laptop Pro 15\",\n  \"description\": \"15-inch laptop updated\",\n  \"price\": 1599.99,\n  \"category\": \"Electronics\",\n  \"stockQuantity\": 8,\n  \"brand\": \"TechBrand\"\n}" },
+        "url": "{{baseUrl}}/api/products/1"
+      }
+    },
+    { "name": "Update Stock", "request": { "method": "PATCH", "url": "{{baseUrl}}/api/products/1/stock?quantity=12" } },
+    { "name": "Delete", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/products/1" } }
+  ],
+  "variable": [{ "key": "baseUrl", "value": "http://localhost:8080" }]
+}
